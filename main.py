@@ -1,10 +1,14 @@
-
+import argparse
 import json
+from pathlib import Path
 import re
 
 
 def create_storyboard(script):
-    """Convert a video script into an organized storyboard."""
+    """Convert a video script into organized storyboard scenes."""
+
+    if not isinstance(script, str):
+        raise TypeError("Script must be a string.")
 
     paragraphs = [
         paragraph.strip()
@@ -28,39 +32,73 @@ def create_storyboard(script):
 def export_storyboard(scenes, filename="storyboard.json"):
     """Export storyboard scenes to a JSON file."""
 
-    with open(filename, "w", encoding="utf-8") as file:
-        json.dump(scenes, file, indent=4, ensure_ascii=False)
+    if not isinstance(scenes, list):
+        raise TypeError("Scenes must be provided as a list.")
 
-    print(f"Storyboard exported to {filename}")
+    output_path = Path(filename)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    output_path.write_text(
+        json.dumps(scenes, indent=4, ensure_ascii=False),
+        encoding="utf-8"
+    )
+
+    return output_path
 
 
 def main():
-    print("OpenCreator Toolkit")
-    print("-------------------")
+    parser = argparse.ArgumentParser(
+        description="Create a storyboard from a video script."
+    )
 
-    print("Paste your script below.")
-    print("Separate each scene with a blank line.")
-    print("Type END on a new line when finished.\n")
+    parser.add_argument(
+        "-i", "--input",
+        help="Path to a text file containing your script."
+    )
 
-    lines = []
+    parser.add_argument(
+        "-o", "--output",
+        default="storyboard.json",
+        help="Output JSON filename."
+    )
 
-    while True:
-        line = input()
+    args = parser.parse_args()
 
-        if line.strip() == "END":
-            break
+    if args.input:
+        try:
+            script = Path(args.input).read_text(encoding="utf-8")
+        except OSError as error:
+            parser.error(f"Could not read input file: {error}")
+    else:
+        print("OpenCreator Toolkit")
+        print("-------------------")
+        print("Paste your script below.")
+        print("Separate scenes with a blank line.")
+        print("Type END on a new line when finished.\n")
 
-        lines.append(line)
+        lines = []
 
-    script = "\n".join(lines)
+        try:
+            while True:
+                line = input()
+                if line.strip() == "END":
+                    break
+                lines.append(line)
+        except EOFError:
+            pass
 
-    scenes = create_storyboard(script)
+        script = "\n".join(lines)
 
-    export_storyboard(scenes)
+    try:
+        scenes = create_storyboard(script)
+        output_path = export_storyboard(scenes, args.output)
+    except (TypeError, OSError, ValueError) as error:
+        parser.error(str(error))
 
     print(f"\nSuccessfully created {len(scenes)} scenes!")
+    print(f"Storyboard saved to: {output_path}")
 
 
 if __name__ == "__main__":
     main()
-  
+        
