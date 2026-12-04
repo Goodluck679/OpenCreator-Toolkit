@@ -1,0 +1,50 @@
+
+# Contributing to OpenCreator Toolkit
+
+Thank you for your interest in contributing!
+
+OpenCreator Toolkit aims to help independent creators automate and organize their video production workflows.
+
+## Ways to Contribute
+
+We welcome:
+- Bug fixes
+- New features
+- Code improvements
+- Documentation improvements
+- Testing and feedback
+
+## Getting Started
+
+1. Fork this repository.
+2. Clone your fork.
+3. Create a new branch.
+4. Make your changes.
+5. Test your changes.
+6. Submit a pull request.
+
+## Code Guidelines
+
+- Write clean, readable Python.
+- Use descriptive names.
+- Add comments where helpful.
+- Keep code simple and maintainable.
+- Include tests for new features.
+
+## Reporting Bugs
+
+Please include:
+- A description of the problem.
+- Steps to reproduce it.
+- Expected behavior.
+- Actual behavior.
+
+## Suggesting Features
+
+Explain the problem your feature solves and how it would benefit creators.
+
+## Community Guidelines
+
+Be respectful, constructive, and welcoming to other contributors.
+
+Thank you for helping improve OpenCreator Toolkit!
